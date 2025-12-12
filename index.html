@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        textarea { width: 300px; height: 100px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        .result { font-size: 22px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h2>Sentiment Analysis App</h2>
+    <form action="/analyze" method="POST">
+        <textarea name="text" placeholder="Enter your sentence here..."></textarea>
+        <br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><strong>Input:</strong> {{ user_text }}</p>
+        <p><strong>Sentiment:</strong> {{ result }}</p>
+    </div>
+    {% endif %}
+
+</body>
+</html>
